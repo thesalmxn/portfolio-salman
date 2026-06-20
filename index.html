@@ -1,0 +1,593 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Salman — AI Engineer</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@300;400;500;600;700&family=Space+Mono:wght@400;700&display=swap" rel="stylesheet">
+<style>
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+:root{
+  --bg:#030712;--surface:#0d1117;--surface2:#111827;
+  --border:#1f2937;--border2:#374151;--text:#f9fafb;
+  --muted:#6b7280;--muted2:#9ca3af;
+  --cyan:#22d3ee;--cyan2:#06b6d4;--purple:#a78bfa;--purple2:#7c3aed;--green:#4ade80;
+  --font-sans:'Space Grotesk',sans-serif;--font-mono:'Space Mono',monospace;
+}
+html{scroll-behavior:smooth;font-size:16px}
+body{background:var(--bg);color:var(--text);font-family:var(--font-sans);overflow-x:hidden;line-height:1.6}
+::-webkit-scrollbar{width:4px}
+::-webkit-scrollbar-track{background:var(--bg)}
+::-webkit-scrollbar-thumb{background:var(--border2);border-radius:2px}
+body::before{
+  content:'';position:fixed;inset:0;
+  background-image:url("data:image/svg+xml,%3Csvg viewBox='0 0 256 256' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noise'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noise)' opacity='0.03'/%3E%3C/svg%3E");
+  pointer-events:none;z-index:9999;opacity:.4
+}
+
+/* NAV */
+nav{
+  position:fixed;top:0;left:0;right:0;z-index:100;
+  display:flex;align-items:center;justify-content:space-between;
+  padding:1.25rem 4rem;
+  background:rgba(3,7,18,.8);backdrop-filter:blur(12px);
+  border-bottom:1px solid var(--border);
+}
+.nav-logo{font-family:var(--font-mono);font-size:.9rem;color:var(--cyan);letter-spacing:.1em}
+.nav-right{display:flex;align-items:center;gap:2rem}
+.nav-links{display:flex;gap:2rem;list-style:none}
+.nav-links a{
+  color:var(--muted2);text-decoration:none;font-size:.875rem;letter-spacing:.05em;
+  transition:color .2s;position:relative;
+}
+.nav-links a::after{content:'';position:absolute;bottom:-2px;left:0;width:0;height:1px;background:var(--cyan);transition:width .2s}
+.nav-links a:hover{color:var(--text)}
+.nav-links a:hover::after{width:100%}
+
+/* LANG TOGGLE */
+.lang-toggle{
+  display:flex;align-items:center;gap:.5rem;
+  font-family:var(--font-mono);font-size:.75rem;color:var(--muted);
+}
+.toggle-track{
+  position:relative;width:48px;height:24px;border-radius:12px;
+  background:var(--surface2);border:1px solid var(--border2);
+  cursor:pointer;transition:border-color .2s;
+}
+.toggle-track:hover{border-color:var(--cyan)}
+.toggle-thumb{
+  position:absolute;top:3px;left:3px;width:16px;height:16px;border-radius:50%;
+  background:linear-gradient(135deg,var(--cyan2),var(--purple2));
+  transition:transform .25s cubic-bezier(.34,1.56,.64,1);
+}
+.toggle-track.de .toggle-thumb{transform:translateX(24px)}
+.lang-label{min-width:1.5rem;transition:color .2s}
+.lang-label.active{color:var(--cyan)}
+
+/* HERO */
+#hero{
+  min-height:100vh;display:flex;align-items:center;justify-content:center;
+  padding:6rem 4rem 4rem;position:relative;overflow:hidden;
+}
+.hero-grid-bg{
+  position:absolute;inset:0;
+  background-image:linear-gradient(rgba(34,211,238,.04) 1px,transparent 1px),linear-gradient(90deg,rgba(34,211,238,.04) 1px,transparent 1px);
+  background-size:60px 60px;
+  mask-image:radial-gradient(ellipse 80% 60% at 50% 50%,black 40%,transparent 100%);
+}
+.hero-glow{
+  position:absolute;top:20%;left:50%;transform:translateX(-50%);
+  width:600px;height:600px;border-radius:50%;
+  background:radial-gradient(circle,rgba(124,58,237,.15) 0%,transparent 70%);
+  pointer-events:none;
+}
+.hero-content{position:relative;max-width:900px;width:100%}
+.hero-eyebrow{
+  font-family:var(--font-mono);font-size:.8rem;color:var(--cyan);
+  letter-spacing:.2em;text-transform:uppercase;margin-bottom:1.5rem;
+  display:flex;align-items:center;gap:.75rem;
+}
+.hero-eyebrow::before{content:'';width:2rem;height:1px;background:var(--cyan)}
+.hero-name{font-size:clamp(3rem,8vw,7rem);font-weight:700;line-height:.95;letter-spacing:-.03em;margin-bottom:1rem}
+.hero-name .line1{display:block;color:var(--text)}
+.hero-name .line2{display:block;background:linear-gradient(135deg,var(--cyan) 0%,var(--purple) 100%);-webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text}
+.hero-tagline{font-family:var(--font-mono);font-size:1.1rem;color:var(--muted2);margin-bottom:2rem;letter-spacing:.05em}
+.hero-tagline span{color:var(--green)}
+.hero-desc{font-size:1.1rem;color:var(--muted2);max-width:540px;line-height:1.75;margin-bottom:3rem}
+.hero-cta{display:flex;gap:1rem;flex-wrap:wrap}
+.btn-primary{
+  display:inline-flex;align-items:center;gap:.5rem;padding:.75rem 1.75rem;border-radius:6px;
+  background:linear-gradient(135deg,var(--cyan2),var(--purple2));
+  color:#fff;text-decoration:none;font-weight:600;font-size:.9rem;
+  transition:opacity .2s,transform .2s;letter-spacing:.02em;
+}
+.btn-primary:hover{opacity:.85;transform:translateY(-1px)}
+.btn-ghost{
+  display:inline-flex;align-items:center;gap:.5rem;padding:.75rem 1.75rem;border-radius:6px;
+  border:1px solid var(--border2);color:var(--muted2);text-decoration:none;font-weight:500;font-size:.9rem;
+  transition:border-color .2s,color .2s,transform .2s;
+}
+.btn-ghost:hover{border-color:var(--cyan);color:var(--cyan);transform:translateY(-1px)}
+.hero-stats{
+  margin-top:4rem;display:flex;gap:3rem;flex-wrap:wrap;
+  padding-top:2rem;border-top:1px solid var(--border);
+}
+.hero-stat-num{
+  font-size:2rem;font-weight:700;
+  background:linear-gradient(135deg,var(--cyan),var(--purple));
+  -webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text;
+}
+.hero-stat-label{font-size:.8rem;color:var(--muted);letter-spacing:.05em;text-transform:uppercase;margin-top:.2rem}
+
+/* SECTIONS */
+section{padding:6rem 4rem;max-width:1100px;margin:0 auto}
+.section-label{
+  font-family:var(--font-mono);font-size:.75rem;color:var(--cyan);
+  letter-spacing:.2em;text-transform:uppercase;margin-bottom:1rem;
+  display:flex;align-items:center;gap:.75rem;
+}
+.section-label::before{content:'';width:2rem;height:1px;background:var(--cyan)}
+.section-title{font-size:clamp(2rem,4vw,3rem);font-weight:700;letter-spacing:-.02em;margin-bottom:.75rem}
+.section-sub{font-size:1.05rem;color:var(--muted2);max-width:520px;line-height:1.7;margin-bottom:3.5rem}
+
+/* ABOUT */
+.about-grid{display:grid;grid-template-columns:1fr 1fr;gap:4rem;align-items:start}
+.about-text p{color:var(--muted2);line-height:1.8;margin-bottom:1rem}
+.about-text p strong{color:var(--text)}
+.about-card{background:var(--surface);border:1px solid var(--border);border-radius:12px;padding:1.75rem;position:relative;overflow:hidden}
+.about-card::before{content:'';position:absolute;top:0;left:0;right:0;height:2px;background:linear-gradient(90deg,var(--cyan2),var(--purple2))}
+.about-card h3{font-size:.75rem;font-family:var(--font-mono);color:var(--muted);letter-spacing:.15em;text-transform:uppercase;margin-bottom:1rem}
+.lang-row{display:flex;justify-content:space-between;align-items:center;margin-bottom:.75rem}
+.lang-name{font-size:.9rem;color:var(--text)}
+.lang-level{font-family:var(--font-mono);font-size:.75rem;color:var(--cyan)}
+.lang-bar{width:100%;height:3px;background:var(--border);border-radius:2px;margin-top:.25rem;margin-bottom:.75rem}
+.lang-bar-fill{height:100%;border-radius:2px;background:linear-gradient(90deg,var(--cyan2),var(--purple2))}
+
+/* SKILLS */
+.skills-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:1.25rem}
+.skill-card{background:var(--surface);border:1px solid var(--border);border-radius:10px;padding:1.5rem;transition:border-color .2s,transform .2s;cursor:default}
+.skill-card:hover{border-color:var(--border2);transform:translateY(-2px)}
+.skill-card-icon{font-size:1.5rem;margin-bottom:.75rem}
+.skill-card-title{font-weight:600;font-size:.95rem;margin-bottom:.5rem}
+.skill-card-tags{display:flex;flex-wrap:wrap;gap:.4rem;margin-top:.75rem}
+.tag{font-family:var(--font-mono);font-size:.7rem;padding:.25rem .6rem;border-radius:4px;background:var(--surface2);border:1px solid var(--border);color:var(--muted2)}
+.tag.cyan{border-color:rgba(34,211,238,.3);color:var(--cyan);background:rgba(34,211,238,.05)}
+.tag.purple{border-color:rgba(167,139,250,.3);color:var(--purple);background:rgba(167,139,250,.05)}
+.tag.green{border-color:rgba(74,222,128,.3);color:var(--green);background:rgba(74,222,128,.05)}
+
+/* PROJECTS */
+.projects-grid{display:grid;grid-template-columns:1fr 1fr;gap:1.5rem}
+.project-card{background:var(--surface);border:1px solid var(--border);border-radius:12px;padding:2rem;transition:border-color .25s,transform .25s;position:relative;overflow:hidden}
+.project-card::after{content:'';position:absolute;inset:0;background:radial-gradient(circle at 80% 20%,rgba(34,211,238,.03),transparent 60%);pointer-events:none}
+.project-card:hover{border-color:var(--cyan);transform:translateY(-3px)}
+.project-card.featured{grid-column:1/-1;display:grid;grid-template-columns:1fr 1.2fr;gap:2rem}
+.project-num{font-family:var(--font-mono);font-size:.7rem;color:var(--muted);letter-spacing:.1em;margin-bottom:1rem}
+.project-title{font-size:1.15rem;font-weight:600;margin-bottom:.5rem}
+.project-desc{font-size:.9rem;color:var(--muted2);line-height:1.7;margin-bottom:1.25rem}
+.project-stack{display:flex;flex-wrap:wrap;gap:.4rem;margin-bottom:1.5rem}
+.project-links{display:flex;gap:.75rem}
+.project-link{font-family:var(--font-mono);font-size:.75rem;color:var(--cyan);text-decoration:none;display:flex;align-items:center;gap:.3rem;transition:opacity .2s}
+.project-link:hover{opacity:.7}
+.project-visual{background:var(--surface2);border:1px solid var(--border);border-radius:8px;padding:1.5rem;display:flex;align-items:center;justify-content:center;font-family:var(--font-mono);font-size:.75rem;color:var(--muted);line-height:1.8}
+
+/* EXPERIENCE */
+.exp-timeline{position:relative;padding-left:2rem}
+.exp-timeline::before{content:'';position:absolute;left:0;top:0;bottom:0;width:1px;background:linear-gradient(180deg,var(--cyan2),var(--purple2),transparent)}
+.exp-item{position:relative;padding-bottom:3rem}
+.exp-item::before{content:'';position:absolute;left:-2rem;top:.35rem;width:8px;height:8px;border-radius:50%;background:var(--cyan);box-shadow:0 0 12px var(--cyan2);transform:translateX(-3.5px)}
+.exp-meta{display:flex;align-items:baseline;gap:1rem;margin-bottom:.5rem;flex-wrap:wrap}
+.exp-role{font-size:1.05rem;font-weight:600}
+.exp-company{font-size:.9rem;color:var(--cyan);font-family:var(--font-mono)}
+.exp-period{font-size:.8rem;color:var(--muted);font-family:var(--font-mono);margin-left:auto}
+.exp-bullets{list-style:none;display:flex;flex-direction:column;gap:.4rem}
+.exp-bullets li{font-size:.875rem;color:var(--muted2);padding-left:1rem;position:relative;line-height:1.65}
+.exp-bullets li::before{content:'›';position:absolute;left:0;color:var(--cyan)}
+.exp-bullets li strong{color:var(--text)}
+
+/* CONTACT */
+#contact{text-align:center;padding:6rem 4rem}
+.contact-card{max-width:600px;margin:0 auto;background:var(--surface);border:1px solid var(--border);border-radius:16px;padding:3rem;position:relative;overflow:hidden}
+.contact-card::before{content:'';position:absolute;top:0;left:0;right:0;height:2px;background:linear-gradient(90deg,var(--cyan2),var(--purple2),var(--cyan2))}
+.contact-glow{position:absolute;bottom:-50px;left:50%;transform:translateX(-50%);width:300px;height:300px;background:radial-gradient(circle,rgba(124,58,237,.1),transparent 70%);pointer-events:none}
+.contact-title{font-size:2rem;font-weight:700;margin-bottom:.75rem}
+.contact-sub{color:var(--muted2);margin-bottom:2rem;line-height:1.7}
+.contact-links{display:flex;flex-direction:column;gap:.75rem}
+.contact-link{display:flex;align-items:center;gap:1rem;padding:1rem 1.25rem;border-radius:8px;border:1px solid var(--border);background:var(--surface2);text-decoration:none;color:var(--text);transition:border-color .2s,background .2s;font-size:.9rem}
+.contact-link:hover{border-color:var(--cyan);background:rgba(34,211,238,.04)}
+.contact-link-icon{font-family:var(--font-mono);font-size:.75rem;color:var(--cyan);width:5rem;text-align:left;flex-shrink:0}
+.contact-link-label{color:var(--muted2)}
+.contact-link-val{margin-left:auto;color:var(--muted2);font-size:.8rem;font-family:var(--font-mono)}
+
+footer{text-align:center;padding:2rem;border-top:1px solid var(--border);font-family:var(--font-mono);font-size:.75rem;color:var(--muted)}
+
+/* REVEAL */
+.reveal{opacity:0;transform:translateY(24px);transition:opacity .6s ease,transform .6s ease}
+.reveal.visible{opacity:1;transform:none}
+
+/* CURSOR */
+.cursor{display:inline-block;width:2px;height:1em;background:var(--cyan);vertical-align:middle;margin-left:2px;animation:blink 1s step-end infinite}
+@keyframes blink{0%,100%{opacity:1}50%{opacity:0}}
+
+/* LANG TRANSITION */
+[data-en],[data-de]{transition:opacity .15s}
+
+@media(max-width:768px){
+  nav{padding:1rem 1.5rem}
+  .nav-links{display:none}
+  section{padding:4rem 1.5rem}
+  #hero{padding:6rem 1.5rem 3rem}
+  .about-grid{grid-template-columns:1fr}
+  .projects-grid{grid-template-columns:1fr}
+  .project-card.featured{grid-column:auto;grid-template-columns:1fr}
+  .project-visual{display:none}
+  .hero-stats{gap:1.5rem}
+  #contact{padding:4rem 1.5rem}
+}
+</style>
+</head>
+<body>
+
+<nav>
+  <div class="nav-logo">salman.dev<span class="cursor"></span></div>
+  <div class="nav-right">
+    <ul class="nav-links">
+      <li><a href="#about" data-en="about" data-de="über mich">about</a></li>
+      <li><a href="#skills" data-en="skills" data-de="kenntnisse">skills</a></li>
+      <li><a href="#projects" data-en="projects" data-de="projekte">projects</a></li>
+      <li><a href="#experience" data-en="experience" data-de="erfahrung">experience</a></li>
+      <li><a href="#contact" data-en="contact" data-de="kontakt">contact</a></li>
+    </ul>
+    <div class="lang-toggle">
+      <span class="lang-label active" id="label-en">EN</span>
+      <div class="toggle-track" id="langToggle" role="button" aria-label="Switch language" tabindex="0">
+        <div class="toggle-thumb"></div>
+      </div>
+      <span class="lang-label" id="label-de">DE</span>
+    </div>
+  </div>
+</nav>
+
+<!-- HERO -->
+<section id="hero">
+  <div class="hero-grid-bg"></div>
+  <div class="hero-glow"></div>
+  <div class="hero-content">
+    <div class="hero-eyebrow" data-en="AI Engineer · Cottbus, Germany" data-de="KI-Ingenieur · Cottbus, Deutschland">AI Engineer · Cottbus, Germany</div>
+    <h1 class="hero-name">
+      <span class="line1">Mohammad</span>
+      <span class="line2">Salman.</span>
+    </h1>
+    <div class="hero-tagline">
+      <span>// </span><span data-en="building intelligence that runs" data-de="KI-Systeme, die laufen">building intelligence that runs</span> <span style="color:var(--green)" data-en="locally" data-de="lokal">locally</span>
+    </div>
+    <p class="hero-desc" data-en="I build self-hosted AI systems — LLM pipelines, RAG chatbots, automation bots — that work without cloud dependency. M.Sc. AI student at BTU Cottbus-Senftenberg. 3+ years shipping production software." data-de="Ich entwickle selbstgehostete KI-Systeme — LLM-Pipelines, RAG-Chatbots, Automatisierungs-Bots — ohne Cloud-Abhängigkeit. M.Sc.-Student der KI an der BTU Cottbus-Senftenberg. 3+ Jahre Erfahrung in der Softwareentwicklung.">I build self-hosted AI systems — LLM pipelines, RAG chatbots, automation bots — that work without cloud dependency. M.Sc. AI student at BTU Cottbus-Senftenberg. 3+ years shipping production software.</p>
+    <div class="hero-cta">
+      <a href="#projects" class="btn-primary" data-en="View Projects →" data-de="Projekte ansehen →">View Projects →</a>
+      <a href="#contact" class="btn-ghost" data-en="Get in touch" data-de="Kontakt aufnehmen">Get in touch</a>
+    </div>
+    <div class="hero-stats">
+      <div>
+        <div class="hero-stat-num">5</div>
+        <div class="hero-stat-label" data-en="AI Systems Shipped" data-de="KI-Systeme entwickelt">AI Systems Shipped</div>
+      </div>
+      <div>
+        <div class="hero-stat-num">3+</div>
+        <div class="hero-stat-label" data-en="Years Engineering" data-de="Jahre Erfahrung">Years Engineering</div>
+      </div>
+      <div>
+        <div class="hero-stat-num">100%</div>
+        <div class="hero-stat-label" data-en="Local Inference" data-de="Lokale Inferenz">Local Inference</div>
+      </div>
+      <div>
+        <div class="hero-stat-num">0€</div>
+        <div class="hero-stat-label" data-en="Cloud LLM Cost" data-de="Cloud-LLM-Kosten">Cloud LLM Cost</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ABOUT -->
+<section id="about">
+  <div class="section-label" data-en="about me" data-de="über mich">about me</div>
+  <div class="section-title reveal" data-en="The person behind the pipeline" data-de="Der Mensch hinter der Pipeline">The person behind the pipeline</div>
+  <div class="about-grid">
+    <div class="about-text reveal">
+      <p data-en="I'm a software engineer turned AI builder. After 3 years shipping Java-based capital markets platforms at <strong>Intellect Design Arena</strong>, I pivoted fully into AI — and haven't looked back." data-de="Ich bin Softwareentwickler und KI-Builder. Nach 3 Jahren Java-Entwicklung für Kapitalmärkte bei <strong>Intellect Design Arena</strong> habe ich den Wechsel in die KI vollzogen — ohne Rückblick.">I'm a software engineer turned AI builder. After 3 years shipping Java-based capital markets platforms at <strong>Intellect Design Arena</strong>, I pivoted fully into AI — and haven't looked back.</p>
+      <p data-en="I just completed an <strong>Erasmus+ traineeship in Nicosia, Cyprus</strong>, where I built five production AI systems from scratch: self-hosted chatbots, a mobile inference pipeline, a video subtitle generator, a Discord automation bot, and a bilingual RAG system — all running locally, zero cloud cost." data-de="Ich habe gerade ein <strong>Erasmus+-Praktikum in Nikosia, Zypern</strong> abgeschlossen, bei dem ich fünf KI-Produktivsysteme von Grund auf entwickelt habe: selbstgehostete Chatbots, eine mobile Inferenz-Pipeline, einen Videosubtitel-Generator, einen Discord-Bot und ein zweisprachiges RAG-System — alles lokal, null Cloud-Kosten.">I just completed an <strong>Erasmus+ traineeship in Nicosia, Cyprus</strong>, where I built five production AI systems from scratch: self-hosted chatbots, a mobile inference pipeline, a video subtitle generator, a Discord automation bot, and a bilingual RAG system — all running locally, zero cloud cost.</p>
+      <p data-en="Currently pursuing my <strong>M.Sc. in Artificial Intelligence</strong> at BTU Cottbus-Senftenberg, deepening my research foundation while continuing to build." data-de="Derzeit absolviere ich den <strong>M.Sc. Künstliche Intelligenz</strong> an der BTU Cottbus-Senftenberg — theoretische Grundlagen vertiefen, während ich weiter baue.">Currently pursuing my <strong>M.Sc. in Artificial Intelligence</strong> at BTU Cottbus-Senftenberg, deepening my research foundation while continuing to build.</p>
+      <p data-en="When I'm not at the keyboard: hiking Cyprus coastlines, camping, and stacking stones on beaches." data-de="Abseits des Rechners: Wandern entlang zyprischer Küsten, Camping und Steinstapeln am Strand.">When I'm not at the keyboard: hiking Cyprus coastlines, camping, and stacking stones on beaches.</p>
+    </div>
+    <div class="reveal">
+      <div class="about-card" style="margin-bottom:1rem">
+        <h3 data-en="Languages" data-de="Sprachen">Languages</h3>
+        <div>
+          <div class="lang-row"><span class="lang-name">English</span><span class="lang-level">C1</span></div>
+          <div class="lang-bar"><div class="lang-bar-fill" style="width:85%"></div></div>
+          <div class="lang-row"><span class="lang-name">Deutsch</span><span class="lang-level">B1</span></div>
+          <div class="lang-bar"><div class="lang-bar-fill" style="width:50%"></div></div>
+          <div class="lang-row"><span class="lang-name" data-en="Telugu / Urdu" data-de="Telugu / Urdu">Telugu / Urdu</span><span class="lang-level" data-en="Native" data-de="Muttersprache">Native</span></div>
+          <div class="lang-bar"><div class="lang-bar-fill" style="width:100%"></div></div>
+        </div>
+      </div>
+      <div class="about-card">
+        <h3 data-en="Currently" data-de="Aktuell">Currently</h3>
+        <p style="font-size:.9rem;color:var(--muted2);line-height:1.9" data-en="📍 Cottbus, Germany<br>🎓 M.Sc. AI @ BTU (Oct 2025–)<br>🛠 Building: self-hosted LLM infra<br>🌐 Visa: German D-Visa (valid Oct 2026)" data-de="📍 Cottbus, Deutschland<br>🎓 M.Sc. KI @ BTU (Okt 2025–)<br>🛠 Aktuell: selbstgehostete LLM-Infra<br>🌐 Visum: Deutsches D-Visum (gültig Okt 2026)">📍 Cottbus, Germany<br>🎓 M.Sc. AI @ BTU (Oct 2025–)<br>🛠 Building: self-hosted LLM infra<br>🌐 Visa: German D-Visa (valid Oct 2026)</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- SKILLS -->
+<section id="skills">
+  <div class="section-label" data-en="tech stack" data-de="tech stack">tech stack</div>
+  <div class="section-title reveal" data-en="What I build with" data-de="Womit ich baue">What I build with</div>
+  <div class="section-sub reveal" data-en="Specialised in local AI infrastructure. Java enterprise background. Everything containerised." data-de="Spezialisiert auf lokale KI-Infrastruktur. Java-Enterprise-Hintergrund. Alles containerisiert.">Specialised in local AI infrastructure. Java enterprise background. Everything containerised.</div>
+  <div class="skills-grid">
+    <div class="skill-card reveal">
+      <div class="skill-card-icon">🧠</div>
+      <div class="skill-card-title" data-en="AI / ML" data-de="KI / ML">AI / ML</div>
+      <p style="font-size:.85rem;color:var(--muted2)" data-en="Local LLM deployment, RAG pipelines, embeddings, vector search, speech recognition" data-de="Lokales LLM-Deployment, RAG-Pipelines, Embeddings, Vektorsuche, Spracherkennung">Local LLM deployment, RAG pipelines, embeddings, vector search, speech recognition</p>
+      <div class="skill-card-tags">
+        <span class="tag cyan">Ollama</span><span class="tag cyan">LangChain</span><span class="tag cyan">FAISS</span><span class="tag cyan">Whisper</span><span class="tag cyan">HuggingFace</span><span class="tag cyan">llama-cpp</span>
+      </div>
+    </div>
+    <div class="skill-card reveal">
+      <div class="skill-card-icon">⚙️</div>
+      <div class="skill-card-title" data-en="Backend / APIs" data-de="Backend / APIs">Backend / APIs</div>
+      <p style="font-size:.85rem;color:var(--muted2)" data-en="Python-first. Java enterprise background. REST APIs, async systems, automation workflows" data-de="Python-first. Java-Enterprise-Hintergrund. REST-APIs, asynchrone Systeme, Automatisierung">Python-first. Java enterprise background. REST APIs, async systems, automation workflows</p>
+      <div class="skill-card-tags">
+        <span class="tag purple">Python</span><span class="tag purple">Java</span><span class="tag purple">Flask</span><span class="tag purple">FastAPI</span><span class="tag purple">Spring Boot</span><span class="tag purple">n8n</span>
+      </div>
+    </div>
+    <div class="skill-card reveal">
+      <div class="skill-card-icon">🐳</div>
+      <div class="skill-card-title" data-en="DevOps / Infra" data-de="DevOps / Infra">DevOps / Infra</div>
+      <p style="font-size:.85rem;color:var(--muted2)" data-en="Self-hosted NAS deployments, containerisation, reverse proxy, HTTPS, dynamic DNS" data-de="Selbstgehostete NAS-Deployments, Containerisierung, Reverse Proxy, HTTPS, Dynamic DNS">Self-hosted NAS deployments, containerisation, reverse proxy, HTTPS, dynamic DNS</p>
+      <div class="skill-card-tags">
+        <span class="tag green">Docker</span><span class="tag green">Docker Compose</span><span class="tag green">Nginx</span><span class="tag green">Linux</span><span class="tag green">Git</span>
+      </div>
+    </div>
+    <div class="skill-card reveal">
+      <div class="skill-card-icon">🗄️</div>
+      <div class="skill-card-title" data-en="Data / Databases" data-de="Daten / Datenbanken">Data / Databases</div>
+      <p style="font-size:.85rem;color:var(--muted2)" data-en="Relational, NoSQL, and vector databases. Query optimisation. ETL pipelines." data-de="Relationale, NoSQL- und Vektordatenbanken. Query-Optimierung. ETL-Pipelines.">Relational, NoSQL, and vector databases. Query optimisation. ETL pipelines.</p>
+      <div class="skill-card-tags">
+        <span class="tag cyan">MySQL</span><span class="tag cyan">Oracle</span><span class="tag cyan">MongoDB</span><span class="tag cyan">FAISS</span><span class="tag cyan">SQL</span>
+      </div>
+    </div>
+    <div class="skill-card reveal">
+      <div class="skill-card-icon">🤖</div>
+      <div class="skill-card-title" data-en="Bots & Automation" data-de="Bots & Automatisierung">Bots & Automation</div>
+      <p style="font-size:.85rem;color:var(--muted2)" data-en="Multi-platform bots with AI backends, Trello/Miro integrations, workflow orchestration" data-de="Plattformübergreifende Bots mit KI-Backend, Trello/Miro-Integration, Workflow-Orchestrierung">Multi-platform bots with AI backends, Trello/Miro integrations, workflow orchestration</p>
+      <div class="skill-card-tags">
+        <span class="tag purple">Telegram API</span><span class="tag purple">Discord.py</span><span class="tag purple">Trello API</span><span class="tag purple">Miro API</span><span class="tag purple">FFmpeg</span>
+      </div>
+    </div>
+    <div class="skill-card reveal">
+      <div class="skill-card-icon">🖥️</div>
+      <div class="skill-card-title" data-en="UI / Tooling" data-de="UI / Tools">UI / Tooling</div>
+      <p style="font-size:.85rem;color:var(--muted2)" data-en="Rapid web UIs for AI demos. Packaging Python apps for non-technical users." data-de="Schnelle Web-UIs für KI-Demos. Python-Apps als eigenständige Anwendungen verpacken.">Rapid web UIs for AI demos. Packaging Python apps for non-technical users.</p>
+      <div class="skill-card-tags">
+        <span class="tag green">Streamlit</span><span class="tag green">Tkinter</span><span class="tag green">PyInstaller</span><span class="tag green">Postman</span><span class="tag green">JIRA</span>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- PROJECTS -->
+<section id="projects">
+  <div class="section-label" data-en="projects" data-de="projekte">projects</div>
+  <div class="section-title reveal" data-en="Things I've built" data-de="Was ich gebaut habe">Things I've built</div>
+  <div class="section-sub reveal" data-en="All five from my Erasmus+ traineeship in Cyprus — production systems, not demos." data-de="Alle fünf aus meinem Erasmus+-Praktikum in Zypern — echte Produktivsysteme, keine Demos.">All five from my Erasmus+ traineeship in Cyprus — production systems, not demos.</div>
+  <div class="projects-grid">
+
+    <div class="project-card featured reveal">
+      <div>
+        <div class="project-num" data-en="01 · FEATURED" data-de="01 · HIGHLIGHT">01 · FEATURED</div>
+        <div class="project-title" data-en="Self-Hosted AI Telegram Chatbot" data-de="Selbstgehosteter KI-Telegram-Chatbot">Self-Hosted AI Telegram Chatbot</div>
+        <div class="project-desc" data-en="Conversational AI on Telegram running entirely on local hardware. Llama 3.1 (8B) via Ollama, orchestrated with n8n, per-user sliding-window memory via LangChain. Zero cloud LLM cost. Extended to a fully mobile inference pipeline — Qwen2.5-7B GGUF on Android via Termux + custom Flask Ollama-compatible API bridge." data-de="Konversations-KI auf Telegram, komplett auf lokaler Hardware. Llama 3.1 (8B) via Ollama, orchestriert mit n8n, benutzerspezifisches Sliding-Window-Memory via LangChain. Keine Cloud-Kosten. Erweitert zu einer mobilen Inferenz-Pipeline — Qwen2.5-7B GGUF auf Android via Termux + eigene Flask-API-Bridge.">Conversational AI on Telegram running entirely on local hardware. Llama 3.1 (8B) via Ollama, orchestrated with n8n, per-user sliding-window memory via LangChain. Zero cloud LLM cost. Extended to a fully mobile inference pipeline — Qwen2.5-7B GGUF on Android via Termux + custom Flask Ollama-compatible API bridge.</div>
+        <div class="project-stack">
+          <span class="tag cyan">Ollama</span><span class="tag cyan">Llama 3.1</span><span class="tag cyan">n8n</span><span class="tag purple">LangChain</span><span class="tag purple">Flask</span><span class="tag green">Telegram API</span><span class="tag green">Android / Termux</span>
+        </div>
+        <div class="project-links">
+          <a href="https://github.com/thesalmxn" class="project-link" target="_blank">→ GitHub</a>
+        </div>
+      </div>
+      <div class="project-visual">
+<pre style="color:var(--cyan);font-size:.7rem;line-height:1.6">
+Telegram ──► n8n Webhook
+              │
+              ▼
+         LangChain Agent
+              │
+         Buffer Memory
+              │
+              ▼
+      Ollama (Llama 3.1)
+      localhost:11434
+              │
+              ▼
+       Response ──► User
+</pre>
+      </div>
+    </div>
+
+    <div class="project-card reveal">
+      <div class="project-num" data-en="02" data-de="02">02</div>
+      <div class="project-title" data-en="Video Subtitle & Translation Pipeline" data-de="Video-Untertitelungs- & Übersetzungs-Pipeline">Video Subtitle & Translation Pipeline</div>
+      <div class="project-desc" data-en="Automated Python pipeline for Greek-language video subtitling. FFmpeg audio extraction → Whisper transcription → deep-translator → paired .srt files. Reduced manual effort by ~90%. Runs unattended on NAS." data-de="Automatisierte Python-Pipeline zur Untertitelung griechischer Videos. FFmpeg-Audioextraktion → Whisper-Transkription → deep-translator → .srt-Dateien. Manueller Aufwand um ~90% reduziert. Läuft unbeaufsichtigt auf dem NAS.">Automated Python pipeline for Greek-language video subtitling. FFmpeg audio extraction → Whisper transcription → deep-translator → paired .srt files. Reduced manual effort by ~90%. Runs unattended on NAS.</div>
+      <div class="project-stack">
+        <span class="tag cyan">Whisper</span><span class="tag purple">Python</span><span class="tag purple">FFmpeg</span><span class="tag green">deep-translator</span>
+      </div>
+      <div class="project-links"><a href="https://github.com/thesalmxn" class="project-link" target="_blank">→ GitHub</a></div>
+    </div>
+
+    <div class="project-card reveal">
+      <div class="project-num">03</div>
+      <div class="project-title" data-en="AI-Powered Discord Bot" data-de="KI-gestützter Discord-Bot">AI-Powered Discord Bot</div>
+      <div class="project-desc" data-en="Discord bot with Ollama NLP intent parsing — converts natural language into Trello cards and Miro flowcharts automatically. Containerised via Docker Compose on NAS with Nginx HTTPS." data-de="Discord-Bot mit Ollama-NLP-Intent-Parsing — wandelt natürliche Sprache automatisch in Trello-Karten und Miro-Flussdiagramme um. Docker Compose auf NAS mit Nginx HTTPS.">Discord bot with Ollama NLP intent parsing — converts natural language into Trello cards and Miro flowcharts automatically. Containerised via Docker Compose on NAS with Nginx HTTPS.</div>
+      <div class="project-stack">
+        <span class="tag cyan">Ollama</span><span class="tag purple">Discord.py</span><span class="tag purple">Trello API</span><span class="tag purple">Miro API</span><span class="tag green">Docker</span><span class="tag green">Nginx</span>
+      </div>
+      <div class="project-links"><a href="https://github.com/thesalmxn" class="project-link" target="_blank">→ GitHub</a></div>
+    </div>
+
+    <div class="project-card reveal">
+      <div class="project-num">04</div>
+      <div class="project-title" data-en="Team Activity Monitor" data-de="Team-Aktivitätsmonitor">Team Activity Monitor</div>
+      <div class="project-desc" data-en="Cross-platform background app tracking keyboard/mouse inactivity, posting live availability to Discord. Session analytics reports daily Active% per team member. Packaged as a distributable .exe — no Python needed on host." data-de="Plattformübergreifende Hintergrundanwendung zur Aktivitätsverfolgung, sendet Live-Status an Discord. Tägliche Active%-Berichte pro Teammitglied. Als eigenständige .exe verpackt — kein Python auf dem Zielrechner nötig.">Cross-platform background app tracking keyboard/mouse inactivity, posting live availability to Discord. Session analytics reports daily Active% per team member. Packaged as a distributable .exe — no Python needed on host.</div>
+      <div class="project-stack">
+        <span class="tag purple">Python</span><span class="tag purple">pynput</span><span class="tag purple">Tkinter</span><span class="tag green">PyInstaller</span><span class="tag green">CSV logging</span>
+      </div>
+      <div class="project-links"><a href="https://github.com/thesalmxn" class="project-link" target="_blank">→ GitHub</a></div>
+    </div>
+
+    <div class="project-card reveal" style="grid-column:1/-1">
+      <div class="project-num">05</div>
+      <div class="project-title" data-en="Bilingual Health & Wellness RAG Chatbot" data-de="Zweisprachiger Health-&-Wellness-RAG-Chatbot">Bilingual Health & Wellness RAG Chatbot</div>
+      <div class="project-desc" data-en="Greek-English chatbot using retrieval-augmented generation. Ingests PDF/DOCX knowledge docs, detects and translates Greek for consistent embedding, stores vectors in FAISS, retrieves and answers via Ollama LLM. Streamlit web UI + CLI mode. Hallucination minimised by strict context grounding." data-de="Griechisch-englischer Chatbot mit Retrieval-Augmented Generation. Verarbeitet PDF-/DOCX-Dokumente, erkennt und übersetzt Griechisch für konsistente Embeddings, speichert Vektoren in FAISS, antwortet via Ollama-LLM. Streamlit-Web-UI + CLI-Modus. Halluzinationen durch striktes Kontext-Grounding minimiert.">Greek-English chatbot using retrieval-augmented generation. Ingests PDF/DOCX knowledge docs, detects and translates Greek for consistent embedding, stores vectors in FAISS, retrieves and answers via Ollama LLM. Streamlit web UI + CLI mode. Hallucination minimised by strict context grounding.</div>
+      <div class="project-stack">
+        <span class="tag cyan">LangChain</span><span class="tag cyan">FAISS</span><span class="tag cyan">Ollama</span><span class="tag purple">Python</span><span class="tag purple">Streamlit</span><span class="tag green">deep-translator</span><span class="tag green">langdetect</span>
+      </div>
+      <div class="project-links"><a href="https://github.com/thesalmxn" class="project-link" target="_blank">→ GitHub</a></div>
+    </div>
+
+  </div>
+</section>
+
+<!-- EXPERIENCE -->
+<section id="experience">
+  <div class="section-label" data-en="experience" data-de="erfahrung">experience</div>
+  <div class="section-title reveal" data-en="Where I've worked" data-de="Wo ich gearbeitet habe">Where I've worked</div>
+  <div class="exp-timeline">
+
+    <div class="exp-item reveal">
+      <div class="exp-meta">
+        <span class="exp-role" data-en="AI Engineer Intern" data-de="KI-Ingenieur Praktikant">AI Engineer Intern</span>
+        <span class="exp-company">Herbs Are My World</span>
+        <span class="exp-period">Mar 2026 – May 2026</span>
+      </div>
+      <div style="font-size:.8rem;color:var(--muted);margin-bottom:.75rem;font-family:var(--font-mono)" data-en="Nicosia, Cyprus · Erasmus+ Traineeship" data-de="Nikosia, Zypern · Erasmus+-Praktikum">Nicosia, Cyprus · Erasmus+ Traineeship</div>
+      <ul class="exp-bullets">
+        <li data-en="Built 5 production AI systems end-to-end in 3 months — chatbots, pipelines, bots, RAG systems" data-de="5 KI-Produktivsysteme in 3 Monaten end-to-end entwickelt — Chatbots, Pipelines, Bots, RAG-Systeme">Built 5 production AI systems end-to-end in 3 months — chatbots, pipelines, bots, RAG systems</li>
+        <li data-en="Achieved <strong>100% local LLM inference</strong> — zero cloud API dependency, zero cost" data-de="<strong>100% lokale LLM-Inferenz</strong> erreicht — keine Cloud-API-Abhängigkeit, keine Kosten">Achieved <strong>100% local LLM inference</strong> — zero cloud API dependency, zero cost</li>
+        <li data-en="Reduced Greek video subtitling effort by <strong>~90%</strong> with automated Whisper pipeline" data-de="Manuellen Untertitelungsaufwand um <strong>~90%</strong> mit automatisierter Whisper-Pipeline reduziert">Reduced Greek video subtitling effort by <strong>~90%</strong> with automated Whisper pipeline</li>
+        <li data-en="Deployed all systems via Docker on self-hosted NAS with HTTPS and dynamic DNS" data-de="Alle Systeme via Docker auf selbstgehostetem NAS mit HTTPS und Dynamic DNS deployt">Deployed all systems via Docker on self-hosted NAS with HTTPS and dynamic DNS</li>
+      </ul>
+    </div>
+
+    <div class="exp-item reveal">
+      <div class="exp-meta">
+        <span class="exp-role" data-en="Associate Consultant" data-de="Associate Consultant">Associate Consultant</span>
+        <span class="exp-company">Intellect Design Arena Ltd</span>
+        <span class="exp-period">Aug 2023 – Sep 2025</span>
+      </div>
+      <div style="font-size:.8rem;color:var(--muted);margin-bottom:.75rem;font-family:var(--font-mono)" data-en="Chennai, India · Capital Markets Platform" data-de="Chennai, Indien · Kapitalmärkte-Plattform">Chennai, India · Capital Markets Platform</div>
+      <ul class="exp-bullets">
+        <li data-en="Improved transaction processing speed by <strong>30%</strong> through performance tuning on iCustody platform" data-de="Transaktionsgeschwindigkeit auf der iCustody-Plattform um <strong>30%</strong> gesteigert">Improved transaction processing speed by <strong>30%</strong> through performance tuning on iCustody platform</li>
+        <li data-en="Led <strong>5+ enterprise client implementations</strong> — reduced onboarding time by 25%" data-de="<strong>5+ Enterprise-Client-Implementierungen</strong> geleitet — Onboarding-Zeit um 25% reduziert">Led <strong>5+ enterprise client implementations</strong> — reduced onboarding time by 25%</li>
+        <li data-en="Revamped report generation from single to multi-threaded — cut processing time by <strong>90%</strong>" data-de="Reporting von Single-Threaded auf Multi-Threaded umgestellt — Verarbeitungszeit um <strong>90%</strong> reduziert">Revamped report generation from single to multi-threaded — cut processing time by <strong>90%</strong></li>
+        <li data-en="Resolved <strong>95%+</strong> of Tier 1/2 support issues within 2 hours, 24/7" data-de="<strong>95%+</strong> der Tier-1/2-Support-Anfragen innerhalb von 2 Stunden gelöst, 24/7">Resolved <strong>95%+</strong> of Tier 1/2 support issues within 2 hours, 24/7</li>
+      </ul>
+    </div>
+
+    <div class="exp-item reveal">
+      <div class="exp-meta">
+        <span class="exp-role" data-en="Java | Spring Boot Developer" data-de="Java | Spring Boot Entwickler">Java | Spring Boot Developer</span>
+        <span class="exp-company">Intellect Design Arena Ltd</span>
+        <span class="exp-period">Nov 2022 – Aug 2023</span>
+      </div>
+      <div style="font-size:.8rem;color:var(--muted);margin-bottom:.75rem;font-family:var(--font-mono)" data-en="Chennai, India" data-de="Chennai, Indien">Chennai, India</div>
+      <ul class="exp-bullets">
+        <li data-en="Migrated legacy Pro*C APIs to Spring Boot architecture across full SDLC" data-de="Legacy-Pro*C-APIs auf Spring-Boot-Architektur migriert — über den gesamten SDLC">Migrated legacy Pro*C APIs to Spring Boot architecture across full SDLC</li>
+        <li data-en="Wrote detailed technical documentation for legacy capital markets systems" data-de="Detaillierte technische Dokumentation für Legacy-Kapitalmärkte-Systeme erstellt">Wrote detailed technical documentation for legacy capital markets systems</li>
+      </ul>
+    </div>
+
+  </div>
+</section>
+
+<!-- CONTACT -->
+<section id="contact" style="max-width:1100px;margin:0 auto">
+  <div class="section-label" style="justify-content:center" data-en="contact" data-de="kontakt">contact</div>
+  <div class="contact-card reveal">
+    <div class="contact-glow"></div>
+    <div class="contact-title" data-en="Let's build something" data-de="Lass uns etwas bauen">Let's build something</div>
+    <p class="contact-sub" data-en="Have an interesting problem? I like hard problems. Reach out." data-de="Ein interessantes Problem? Ich mag schwierige Aufgaben. Meld dich.">Have an interesting problem? I like hard problems. Reach out.</p>
+    <div class="contact-links">
+      <a href="mailto:salman.sunakal.de@gmail.com" class="contact-link">
+        <span class="contact-link-icon">EMAIL</span>
+        <span class="contact-link-label">salman.sunakal.de@gmail.com</span>
+        <span class="contact-link-val">→</span>
+      </a>
+      <a href="https://linkedin.com/in/thesalmxn" class="contact-link" target="_blank">
+        <span class="contact-link-icon">LINKEDIN</span>
+        <span class="contact-link-label">linkedin.com/in/thesalmxn</span>
+        <span class="contact-link-val">→</span>
+      </a>
+      <a href="https://github.com/thesalmxn" class="contact-link" target="_blank">
+        <span class="contact-link-icon">GITHUB</span>
+        <span class="contact-link-label">github.com/thesalmxn</span>
+        <span class="contact-link-val">→</span>
+      </a>
+      <a href="tel:+4915565710910" class="contact-link">
+        <span class="contact-link-icon">PHONE</span>
+        <span class="contact-link-label">+49 1556 571 0910</span>
+        <span class="contact-link-val">→</span>
+      </a>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <p data-en="built with Next.js · deployed on Vercel · © 2026 Mohammad Salman Sunakal" data-de="gebaut mit Next.js · deployed auf Vercel · © 2026 Mohammad Salman Sunakal">built with Next.js · deployed on Vercel · © 2026 Mohammad Salman Sunakal</p>
+</footer>
+
+<script>
+const reveals = document.querySelectorAll('.reveal');
+const observer = new IntersectionObserver((entries) => {
+  entries.forEach((entry, i) => {
+    if (entry.isIntersecting) {
+      setTimeout(() => entry.target.classList.add('visible'), i * 60);
+      observer.unobserve(entry.target);
+    }
+  });
+}, { threshold: 0.1, rootMargin: '0px 0px -40px 0px' });
+reveals.forEach(el => observer.observe(el));
+
+const sections = document.querySelectorAll('section[id]');
+const navLinks = document.querySelectorAll('.nav-links a');
+window.addEventListener('scroll', () => {
+  let current = '';
+  sections.forEach(s => { if (window.scrollY >= s.offsetTop - 120) current = s.id; });
+  navLinks.forEach(a => {
+    a.style.color = a.getAttribute('href') === '#' + current ? 'var(--cyan)' : '';
+  });
+}, { passive: true });
+
+// LANGUAGE TOGGLE
+let currentLang = 'en';
+const toggle = document.getElementById('langToggle');
+const labelEn = document.getElementById('label-en');
+const labelDe = document.getElementById('label-de');
+
+function applyLang(lang) {
+  currentLang = lang;
+  document.documentElement.lang = lang;
+  toggle.classList.toggle('de', lang === 'de');
+  labelEn.classList.toggle('active', lang === 'en');
+  labelDe.classList.toggle('active', lang === 'de');
+
+  document.querySelectorAll('[data-en][data-de]').forEach(el => {
+    const val = el.getAttribute('data-' + lang);
+    if (val !== null) el.innerHTML = val;
+  });
+}
+
+toggle.addEventListener('click', () => applyLang(currentLang === 'en' ? 'de' : 'en'));
+toggle.addEventListener('keydown', e => { if (e.key === 'Enter' || e.key === ' ') applyLang(currentLang === 'en' ? 'de' : 'en'); });
+</script>
+</body>
+</html>
