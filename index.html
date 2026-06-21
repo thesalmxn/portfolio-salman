@@ -63,7 +63,7 @@ nav{
   transition:transform .25s cubic-bezier(.34,1.56,.64,1);
 }
 .toggle-track.de .toggle-thumb{transform:translateX(24px)}
-.lang-label{min-width:1.5rem;transition:color .2s}
+.lang-label{font-size:.75rem;opacity:1;transition:color .2s;cursor:pointer;display:flex;align-items:center;gap:0;font-family:var(--font-mono);color:var(--muted2)}
 .lang-label.active{color:var(--cyan)}
 
 /* HERO */
@@ -225,6 +225,43 @@ footer{text-align:center;padding:2rem;border-top:1px solid var(--border);font-fa
   .hero-stats{gap:1.5rem}
   #contact{padding:4rem 1.5rem}
 }
+
+/* CHATBOT WIDGET */
+.chat-widget{position:fixed;bottom:1.75rem;right:1.75rem;z-index:1000;display:flex;flex-direction:column;align-items:flex-end;gap:.75rem}
+.chat-bubble{width:52px;height:52px;border-radius:50%;background:linear-gradient(135deg,var(--cyan2),var(--purple2));display:flex;align-items:center;justify-content:center;cursor:pointer;animation:pulse-ring 2.5s ease-out infinite;transition:transform .2s;flex-shrink:0;border:none;outline:none}
+.chat-bubble:hover{transform:scale(1.08)}
+.chat-bubble svg{width:22px;height:22px;fill:#fff;transition:transform .3s}
+.chat-bubble.open svg.icon-chat{display:none}
+.chat-bubble .icon-close{display:none}
+.chat-bubble.open .icon-close{display:block}
+@keyframes pulse-ring{0%{box-shadow:0 0 0 0 rgba(34,211,238,.4)}70%{box-shadow:0 0 0 12px rgba(34,211,238,0)}100%{box-shadow:0 0 0 0 rgba(34,211,238,0)}}
+.chat-box{width:320px;background:var(--surface);border:1px solid var(--border2);border-radius:14px;overflow:hidden;box-shadow:0 24px 48px rgba(0,0,0,.5),0 0 0 1px rgba(34,211,238,.08);display:flex;flex-direction:column;max-height:0;opacity:0;pointer-events:none;transform:translateY(12px) scale(.97);transition:max-height .35s cubic-bezier(.4,0,.2,1),opacity .25s ease,transform .25s ease}
+.chat-box.open{max-height:440px;opacity:1;pointer-events:all;transform:translateY(0) scale(1)}
+.chat-header{padding:.9rem 1.1rem;background:var(--surface2);border-bottom:1px solid var(--border);display:flex;align-items:center;gap:.75rem}
+.chat-header-dot{width:8px;height:8px;border-radius:50%;background:var(--green);box-shadow:0 0 8px var(--green);flex-shrink:0}
+.chat-header-info{flex:1}
+.chat-header-name{font-size:.85rem;font-weight:600;line-height:1.2}
+.chat-header-status{font-family:var(--font-mono);font-size:.65rem;color:var(--muted);margin-top:.1rem}
+.chat-messages{flex:1;overflow-y:auto;padding:.9rem 1rem;display:flex;flex-direction:column;gap:.6rem;max-height:280px}
+.chat-messages::-webkit-scrollbar{width:3px}
+.chat-messages::-webkit-scrollbar-thumb{background:var(--border2);border-radius:2px}
+.chat-msg{display:flex;gap:.5rem;align-items:flex-end}
+.chat-msg.user{flex-direction:row-reverse}
+.chat-msg-bubble{max-width:80%;padding:.55rem .8rem;border-radius:10px;font-size:.82rem;line-height:1.5}
+.chat-msg.bot .chat-msg-bubble{background:var(--surface2);border:1px solid var(--border);color:var(--muted2);border-bottom-left-radius:3px}
+.chat-msg.user .chat-msg-bubble{background:linear-gradient(135deg,var(--cyan2),var(--purple2));color:#fff;border-bottom-right-radius:3px}
+.chat-typing{display:flex;gap:.3rem;align-items:center;padding:.55rem .8rem}
+.chat-typing span{width:6px;height:6px;border-radius:50%;background:var(--muted);animation:typing-dot .9s ease-in-out infinite}
+.chat-typing span:nth-child(2){animation-delay:.15s}
+.chat-typing span:nth-child(3){animation-delay:.3s}
+@keyframes typing-dot{0%,80%,100%{transform:scale(.6);opacity:.4}40%{transform:scale(1);opacity:1}}
+.chat-input-row{padding:.75rem;border-top:1px solid var(--border);display:flex;gap:.5rem;align-items:center}
+.chat-input{flex:1;background:var(--surface2);border:1px solid var(--border);border-radius:8px;padding:.5rem .75rem;font-family:var(--font-sans);font-size:.82rem;color:var(--text);outline:none;transition:border-color .2s}
+.chat-input:focus{border-color:var(--cyan)}
+.chat-input::placeholder{color:var(--muted)}
+.chat-send{width:32px;height:32px;border-radius:8px;flex-shrink:0;background:linear-gradient(135deg,var(--cyan2),var(--purple2));border:none;cursor:pointer;display:flex;align-items:center;justify-content:center;transition:opacity .2s,transform .2s}
+.chat-send:hover{opacity:.85;transform:scale(1.05)}
+.chat-send svg{width:14px;height:14px;fill:#fff}
 </style>
 </head>
 <body>
@@ -240,11 +277,15 @@ footer{text-align:center;padding:2rem;border-top:1px solid var(--border);font-fa
       <li><a href="#contact" data-en="contact" data-de="kontakt">contact</a></li>
     </ul>
     <div class="lang-toggle">
-      <span class="lang-label active" id="label-en">EN</span>
+      <span class="lang-label active" id="label-en" title="English">
+        <svg width="18" height="13" viewBox="0 0 60 40" xmlns="http://www.w3.org/2000/svg" style="border-radius:2px;vertical-align:middle;margin-right:4px"><rect width="60" height="40" fill="#012169"/><path d="M0,0 L60,40 M60,0 L0,40" stroke="#fff" stroke-width="8"/><path d="M0,0 L60,40 M60,0 L0,40" stroke="#C8102E" stroke-width="5"/><path d="M30,0 V40 M0,20 H60" stroke="#fff" stroke-width="12"/><path d="M30,0 V40 M0,20 H60" stroke="#C8102E" stroke-width="8"/></svg>EN
+      </span>
       <div class="toggle-track" id="langToggle" role="button" aria-label="Switch language" tabindex="0">
         <div class="toggle-thumb"></div>
       </div>
-      <span class="lang-label" id="label-de">DE</span>
+      <span class="lang-label" id="label-de" title="Deutsch">
+        <svg width="18" height="13" viewBox="0 0 60 40" xmlns="http://www.w3.org/2000/svg" style="border-radius:2px;vertical-align:middle;margin-right:4px"><rect width="60" height="40" fill="#FFCE00"/><rect width="60" height="27" fill="#D00"/><rect width="60" height="13" fill="#000"/></svg>DE
+      </span>
     </div>
   </div>
 </nav>
@@ -291,7 +332,7 @@ footer{text-align:center;padding:2rem;border-top:1px solid var(--border);font-fa
 <!-- ABOUT -->
 <section id="about">
   <div class="section-label" data-en="about me" data-de="über mich">about me</div>
-  <div class="section-title reveal" data-en="The person behind the pipeline" data-de="Der Mensch hinter der Pipeline">The person behind the pipeline</div>
+  <div class="section-title reveal" data-en="The guy behind the pipeline" data-de="Der Typ hinter der Pipeline">The guy behind the pipeline</div>
   <div class="about-grid">
     <div class="about-text reveal">
       <p data-en="I'm a software engineer turned AI builder. After 3 years shipping Java-based capital markets platforms at <strong>Intellect Design Arena</strong>, I pivoted fully into AI — and haven't looked back." data-de="Ich bin Softwareentwickler und KI-Builder. Nach 3 Jahren Java-Entwicklung für Kapitalmärkte bei <strong>Intellect Design Arena</strong> habe ich den Wechsel in die KI vollzogen — ohne Rückblick.">I'm a software engineer turned AI builder. After 3 years shipping Java-based capital markets platforms at <strong>Intellect Design Arena</strong>, I pivoted fully into AI — and haven't looked back.</p>
@@ -588,6 +629,100 @@ function applyLang(lang) {
 
 toggle.addEventListener('click', () => applyLang(currentLang === 'en' ? 'de' : 'en'));
 toggle.addEventListener('keydown', e => { if (e.key === 'Enter' || e.key === ' ') applyLang(currentLang === 'en' ? 'de' : 'en'); });
+labelEn.addEventListener('click', () => applyLang('en'));
+labelDe.addEventListener('click', () => applyLang('de'));
+
+// CHATBOT
+const chatBubble = document.getElementById('chatBubble');
+const chatBox = document.getElementById('chatBox');
+const chatMessages = document.getElementById('chatMessages');
+const chatInput = document.getElementById('chatInput');
+const chatSend = document.getElementById('chatSend');
+
+chatBubble.addEventListener('click', () => {
+  const open = chatBox.classList.toggle('open');
+  chatBubble.classList.toggle('open', open);
+  if (open) chatInput.focus();
+});
+
+function addMessage(text, role) {
+  const msg = document.createElement('div');
+  msg.className = 'chat-msg ' + role;
+  msg.innerHTML = '<div class="chat-msg-bubble">' + text + '</div>';
+  chatMessages.appendChild(msg);
+  chatMessages.scrollTop = chatMessages.scrollHeight;
+}
+
+function showTyping() {
+  const t = document.createElement('div');
+  t.className = 'chat-msg bot';
+  t.id = 'typingIndicator';
+  t.innerHTML = '<div class="chat-msg-bubble chat-typing"><span></span><span></span><span></span></div>';
+  chatMessages.appendChild(t);
+  chatMessages.scrollTop = chatMessages.scrollHeight;
+}
+
+function removeTyping() {
+  const t = document.getElementById('typingIndicator');
+  if (t) t.remove();
+}
+
+async function sendMessage() {
+  const text = chatInput.value.trim();
+  if (!text) return;
+  chatInput.value = '';
+  addMessage(text, 'user');
+  showTyping();
+
+  // ── Plug your own AI endpoint here ──────────────────────────────
+  // Replace the timeout below with a fetch() call to your Ollama/API:
+  //
+  // const res = await fetch('https://your-api-endpoint/chat', {
+  //   method: 'POST',
+  //   headers: { 'Content-Type': 'application/json' },
+  //   body: JSON.stringify({ message: text })
+  // });
+  // const data = await res.json();
+  // removeTyping();
+  // addMessage(data.reply, 'bot');
+  // ────────────────────────────────────────────────────────────────
+
+  setTimeout(() => {
+    removeTyping();
+    addMessage("Hey! I'm Salman's AI — not wired up yet. Check back soon. 🤖", 'bot');
+  }, 1000);
+}
+
+chatSend.addEventListener('click', sendMessage);
+chatInput.addEventListener('keydown', e => { if (e.key === 'Enter') sendMessage(); });
 </script>
+
+<!-- CHATBOT WIDGET -->
+<div class="chat-widget">
+  <div class="chat-box" id="chatBox">
+    <div class="chat-header">
+      <div class="chat-header-dot"></div>
+      <div class="chat-header-info">
+        <div class="chat-header-name">Salman's AI</div>
+        <div class="chat-header-status" data-en="online · ask me anything" data-de="online · frag mich etwas">online · ask me anything</div>
+      </div>
+    </div>
+    <div class="chat-messages" id="chatMessages">
+      <div class="chat-msg bot">
+        <div class="chat-msg-bubble" data-en="Hey 👋 I'm Salman's virtual assistant. Ask me about his projects, skills, or experience." data-de="Hey 👋 Ich bin Salmans virtueller Assistent. Frag mich nach seinen Projekten, Fähigkeiten oder Erfahrungen.">Hey 👋 I'm Salman's virtual assistant. Ask me about his projects, skills, or experience.</div>
+      </div>
+    </div>
+    <div class="chat-input-row">
+      <input class="chat-input" id="chatInput" type="text" placeholder="Ask something..." autocomplete="off" />
+      <button class="chat-send" id="chatSend" aria-label="Send">
+        <svg viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path d="M2 21l21-9L2 3v7l15 2-15 2z"/></svg>
+      </button>
+    </div>
+  </div>
+  <button class="chat-bubble" id="chatBubble" aria-label="Open chat">
+    <svg class="icon-chat" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path d="M20 2H4c-1.1 0-2 .9-2 2v18l4-4h14c1.1 0 2-.9 2-2V4c0-1.1-.9-2-2-2z"/></svg>
+    <svg class="icon-close" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path d="M19 6.41L17.59 5 12 10.59 6.41 5 5 6.41 10.59 12 5 17.59 6.41 19 12 13.41 17.59 19 19 17.59 13.41 12z"/></svg>
+  </button>
+</div>
 </body>
 </html>
