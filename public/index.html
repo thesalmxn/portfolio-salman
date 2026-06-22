@@ -709,23 +709,19 @@ async function sendMessage() {
   addMessage(text, 'user');
   showTyping();
 
-  // ── Plug your own AI endpoint here ──────────────────────────────
-  // Replace the timeout below with a fetch() call to your Ollama/API:
-  //
-  // const res = await fetch('https://your-api-endpoint/chat', {
-  //   method: 'POST',
-  //   headers: { 'Content-Type': 'application/json' },
-  //   body: JSON.stringify({ message: text })
-  // });
-  // const data = await res.json();
-  // removeTyping();
-  // addMessage(data.reply, 'bot');
-  // ────────────────────────────────────────────────────────────────
-
-  setTimeout(() => {
+  try {
+    const res = await fetch('/api/chat', {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify({ message: text })
+    });
+    const data = await res.json();
     removeTyping();
-    addMessage("Hey! I'm Salman's AI — not wired up yet. Check back soon. 🤖", 'bot');
-  }, 1000);
+    addMessage(data.reply || 'Something went wrong.', 'bot');
+  } catch (err) {
+    removeTyping();
+    addMessage('Connection error. Try again.', 'bot');
+  }
 }
 
 chatSend.addEventListener('click', sendMessage);
