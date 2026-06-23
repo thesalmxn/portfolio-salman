@@ -718,12 +718,28 @@ document.addEventListener('DOMContentLoaded', () => {
         headers: { 'Content-Type': 'application/json' },
         body: JSON.stringify({ message: text })
       });
-      const data = await res.json();
-      removeTyping();
-      addMessage(data.reply || 'Something went wrong.', 'bot');
+
+      if (res.ok) {
+        const data = await res.json();
+        removeTyping();
+        addMessage(data.reply || 'Something went wrong.', 'bot');
+      } else {
+        // Try to parse JSON error, fallback to text
+        let errText = '';
+        try {
+          const errData = await res.json();
+          errText = errData.error || JSON.stringify(errData);
+        } catch (e) {
+          errText = await res.text();
+        }
+        removeTyping();
+        addMessage('Server error: ' + (errText || res.statusText), 'bot');
+        console.error('API error', res.status, errText);
+      }
     } catch (err) {
       removeTyping();
       addMessage('Connection error. Try again.', 'bot');
+      console.error('Network error sending chat message:', err);
     }
   }
 

@@ -29,13 +29,19 @@ DBs: MySQL, Oracle, MongoDB, FAISS
 Languages: English C1, German B1
 `
 
-export default async function handler(req, res) {
+module.exports = async function handler(req, res) {
   if (req.method !== 'POST') return res.status(405).end()
 
   const { message } = req.body
   if (!message) return res.status(400).json({ error: 'No message' })
 
   try {
+    // Safe presence log (no secret output): indicates whether GROQ_API_KEY is available
+    console.log('GROQ_API_KEY present:', !!process.env.GROQ_API_KEY)
+    // Dev fallback: if GROQ_API_KEY is not set, return a local canned reply
+    if (!process.env.GROQ_API_KEY) {
+      return res.json({ reply: 'The chat feature is in progress, Hold your horses and trust Salman. Mail him at salman.sunakal.de@gmail.com in any other emergency case' })
+    }
     const response = await fetch('https://api.groq.com/openai/v1/chat/completions', {
       method: 'POST',
       headers: {
@@ -43,7 +49,7 @@ export default async function handler(req, res) {
         'Content-Type': 'application/json'
       },
       body: JSON.stringify({
-        model: 'llama3-8b-8192',
+        model: 'llama-3.1-8b-instant',
         max_tokens: 512,
         temperature: 0.7,
         messages: [
@@ -64,3 +70,6 @@ export default async function handler(req, res) {
     res.status(500).json({ error: err.message })
   }
 }
+
+// Provide a default export reference for environments expecting `export default`
+module.exports.default = module.exports;
