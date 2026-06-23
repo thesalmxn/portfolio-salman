@@ -668,64 +668,68 @@ labelEn.addEventListener('click', () => applyLang('en'));
 labelDe.addEventListener('click', () => applyLang('de'));
 
 // CHATBOT
-const chatBubble = document.getElementById('chatBubble');
-const chatBox = document.getElementById('chatBox');
-const chatMessages = document.getElementById('chatMessages');
-const chatInput = document.getElementById('chatInput');
-const chatSend = document.getElementById('chatSend');
+document.addEventListener('DOMContentLoaded', () => {
+  const chatBubble = document.getElementById('chatBubble');
+  const chatBox = document.getElementById('chatBox');
+  const chatMessages = document.getElementById('chatMessages');
+  const chatInput = document.getElementById('chatInput');
+  const chatSend = document.getElementById('chatSend');
 
-chatBubble.addEventListener('click', () => {
-  const open = chatBox.classList.toggle('open');
-  chatBubble.classList.toggle('open', open);
-  if (open) chatInput.focus();
-});
+  if (!chatBubble || !chatBox || !chatMessages || !chatInput || !chatSend) return;
 
-function addMessage(text, role) {
-  const msg = document.createElement('div');
-  msg.className = 'chat-msg ' + role;
-  msg.innerHTML = '<div class="chat-msg-bubble">' + text + '</div>';
-  chatMessages.appendChild(msg);
-  chatMessages.scrollTop = chatMessages.scrollHeight;
-}
+  chatBubble.addEventListener('click', () => {
+    const open = chatBox.classList.toggle('open');
+    chatBubble.classList.toggle('open', open);
+    if (open) chatInput.focus();
+  });
 
-function showTyping() {
-  const t = document.createElement('div');
-  t.className = 'chat-msg bot';
-  t.id = 'typingIndicator';
-  t.innerHTML = '<div class="chat-msg-bubble chat-typing"><span></span><span></span><span></span></div>';
-  chatMessages.appendChild(t);
-  chatMessages.scrollTop = chatMessages.scrollHeight;
-}
-
-function removeTyping() {
-  const t = document.getElementById('typingIndicator');
-  if (t) t.remove();
-}
-
-async function sendMessage() {
-  const text = chatInput.value.trim();
-  if (!text) return;
-  chatInput.value = '';
-  addMessage(text, 'user');
-  showTyping();
-
-  try {
-    const res = await fetch('/api/chat', {
-      method: 'POST',
-      headers: { 'Content-Type': 'application/json' },
-      body: JSON.stringify({ message: text })
-    });
-    const data = await res.json();
-    removeTyping();
-    addMessage(data.reply || 'Something went wrong.', 'bot');
-  } catch (err) {
-    removeTyping();
-    addMessage('Connection error. Try again.', 'bot');
+  function addMessage(text, role) {
+    const msg = document.createElement('div');
+    msg.className = 'chat-msg ' + role;
+    msg.innerHTML = '<div class="chat-msg-bubble">' + text + '</div>';
+    chatMessages.appendChild(msg);
+    chatMessages.scrollTop = chatMessages.scrollHeight;
   }
-}
 
-chatSend.addEventListener('click', sendMessage);
-chatInput.addEventListener('keydown', e => { if (e.key === 'Enter') sendMessage(); });
+  function showTyping() {
+    const t = document.createElement('div');
+    t.className = 'chat-msg bot';
+    t.id = 'typingIndicator';
+    t.innerHTML = '<div class="chat-msg-bubble chat-typing"><span></span><span></span><span></span></div>';
+    chatMessages.appendChild(t);
+    chatMessages.scrollTop = chatMessages.scrollHeight;
+  }
+
+  function removeTyping() {
+    const t = document.getElementById('typingIndicator');
+    if (t) t.remove();
+  }
+
+  async function sendMessage() {
+    const text = chatInput.value.trim();
+    if (!text) return;
+    chatInput.value = '';
+    addMessage(text, 'user');
+    showTyping();
+
+    try {
+      const res = await fetch('/api/chat', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({ message: text })
+      });
+      const data = await res.json();
+      removeTyping();
+      addMessage(data.reply || 'Something went wrong.', 'bot');
+    } catch (err) {
+      removeTyping();
+      addMessage('Connection error. Try again.', 'bot');
+    }
+  }
+
+  chatSend.addEventListener('click', sendMessage);
+  chatInput.addEventListener('keydown', e => { if (e.key === 'Enter') sendMessage(); });
+});
 </script>
 
 <!-- CHATBOT WIDGET -->
