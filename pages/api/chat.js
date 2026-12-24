@@ -217,16 +217,18 @@ NOTABLE ACHIEVEMENTS
 module.exports = async function handler(req, res) {
   if (req.method !== 'POST') return res.status(405).end()
 
-  const { message } = req.body
+  const { message, history } = req.body
   if (!message) return res.status(400).json({ error: 'No message' })
 
   try {
-    // Safe presence log (no secret output): indicates whether GROQ_API_KEY is available
     console.log('GROQ_API_KEY present:', !!process.env.GROQ_API_KEY)
-    // Dev fallback: if GROQ_API_KEY is not set, return a local canned reply
     if (!process.env.GROQ_API_KEY) {
       return res.json({ reply: 'The chat feature is in progress, Hold your horses and trust Salman. Mail him at salman.sunakal.de@gmail.com in any other emergency case' })
     }
+
+    // Build conversation history, cap to last ~10 turns to save tokens
+    const past = Array.isArray(history) ? history.slice(-10) : []
+
     const response = await fetch('https://api.groq.com/openai/v1/chat/completions', {
       method: 'POST',
       headers: {
@@ -235,13 +237,14 @@ module.exports = async function handler(req, res) {
       },
       body: JSON.stringify({
         model: 'openai/gpt-oss-20b',
-        max_tokens: 512,
+        max_tokens: 1024,
         temperature: 0.7,
         messages: [
           {
             role: 'system',
             content: `You are Salman's portfolio assistant. Answer questions about Salman using only the resume below. Be concise and friendly. If asked something not in the resume, say you don't have that info but they can reach Salman at salman.sunakal.de@gmail.com.\n\n${RESUME}`
           },
+          ...past.map(m => ({ role: m.role, content: m.content })),
           { role: 'user', content: message }
         ]
       })
