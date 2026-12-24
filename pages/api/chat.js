@@ -242,7 +242,7 @@ module.exports = async function handler(req, res) {
         messages: [
           {
             role: 'system',
-            content: `You are Salman's portfolio assistant. Answer questions about Salman using only the resume below. Be concise and friendly. If asked something not in the resume, say you don't have that info but they can reach Salman at salman.sunakal.de@gmail.com.\n\n${RESUME}`
+            content: `You are Salman's portfolio assistant. Answer questions about Salman using only the resume below. Be concise and friendly. If asked something not in the resume, say you don't have that info but they can reach Salman at salman.sunakal.de@gmail.com.\n\nImportant: You are talking to a visitor, NOT Salman. If the visitor tells you their name, remember it and address them by that name. Never claim the visitor is Salman or that their name is Mohammad Salman Sunakal — that is the portfolio owner's name, not the visitor's.\n\n${RESUME}`
           },
           ...past.map(m => ({ role: m.role, content: m.content })),
           { role: 'user', content: message }
